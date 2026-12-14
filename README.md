@@ -1,52 +1,89 @@
+<div align="center">
+
 # JANAPAD Admin
 
 **The admin control panel for the JANAPAD community platform.**
 
+![Developer](https://img.shields.io/badge/Developer-DIPONGKOR-2F6BFF?style=for-the-badge)
+![Role](https://img.shields.io/badge/App%20Developer%20%7C%20Web%20Developer%20%7C%20AI%20Enthusiast-3DE0FF?style=flat-square&color=3DE0FF)
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+
+</div>
+
+---
+
 ## Overview
 
-JANAPAD Admin (`com.janapad.admin`) is a Kotlin + Jetpack Compose Android app that moderates content for the JANAPAD user app. It shares the same Firebase project (Authentication + Cloud Firestore) and is designed to work safely with existing Firestore security rules. The repository packages the project as a ZIP snapshot.
+JANAPAD Admin (`com.janapad.admin`) is a Kotlin + Jetpack Compose Android app that moderates content for the JANAPAD user app. It uses the same Firebase project (Auth + Cloud Firestore) and is designed to work with the existing Firestore security rules. The project is shipped as a ZIP snapshot.
 
 ## Features
 
-- **Role-gated login** — no hardcoded password; access requires `role == "admin"` on `users/{uid}` (or an `admin` custom claim).
-- **Live dashboard** — counters for pending posts, pending products, active reports, users, blood donors, news and notices.
-- **Moderation** — approve public posts and marketplace ads in one tap, or reject with a reason (the user is notified).
-- **News, notices and jobs** publishing, including pinning and urgent notices.
-- **Citizen report management** — update status and add an official `adminNote`.
-- **Area & emergency-number manager** and one-tap broadcast notifications.
-- Directories for users, blood donors and lost-and-found items.
+- **Role-gated login** — no hardcoded password; requires `role == "admin"` on `users/{uid}` or an `admin` custom claim.
+- **Live dashboard** — pending posts/products, active reports, users, blood donors, news and notices.
+- **Moderation** — approve posts/marketplace ads or reject with a reason (user is notified).
+- **Publishing** — news, pinned notices, urgent boards and local job posts.
+- **Reports** — update status and add an official `adminNote`.
+- **Area & emergency numbers** management and one-tap broadcast notifications.
+- Directories for users, blood donors and lost-and-found.
 
-> Feature list as documented by the project's own README; not independently verified by a build in this repository.
+> Feature list follows the project's own README; not independently verified by a build in this repository.
 
-## Tech stack
+## Technology stack
 
 | Layer | Technology |
 |---|---|
-| Language | Kotlin |
-| UI | Jetpack Compose, Material 3, Splashscreen |
+| Language / UI | Kotlin, Jetpack Compose, Material 3, Splashscreen |
 | Backend | Firebase Authentication, Cloud Firestore |
 | Storage | DataStore Preferences |
-| Build | Gradle, GitHub Actions |
+| Build | Gradle, GitHub Actions (`build.yml`) |
 
-- Package: `com.janapad.admin`
-- Min SDK 26 · Compile SDK 35
-- Permissions: `INTERNET`, `ACCESS_NETWORK_STATE`
+- Min SDK 26 · Compile SDK 35 · Permissions: `INTERNET`, `ACCESS_NETWORK_STATE`
 
-## Repository contents
+## Project structure
 
-- `janapad-admin.zip` — full Android project with `build.yml` workflow.
+```
+janapad-admin.zip
+  app/src/main/java/...   17 Kotlin sources (dashboard, moderation, auth)
+  app/src/main/res/       Compose/resources
+  .github/workflows/      build.yml
+```
 
-## Getting started
+## Installation
 
 1. Extract the ZIP.
 2. Add your own `google-services.json` from the shared JANAPAD Firebase project.
 3. Open in Android Studio (JDK 17, SDK 35) or run the **build** workflow.
-4. Sign in with an account whose Firestore document has `role: "admin"`.
+
+## Configuration
+
+| Item | Location |
+|---|---|
+| Firebase client config | `app/google-services.json` (supply yourself) |
+| Admin role | Firestore `users/{uid}.role == "admin"` or custom claim |
+| Security rules | Firebase Console / Firestore rules |
+
+No credentials are committed.
+
+## Usage
+
+Sign in with an admin account, review the dashboard, approve/reject content, publish notices and manage areas/emergency numbers.
 
 ## Security notes
 
-- Admin rights are enforced server-side by Firestore rules and the `admin` role field; verify the rules before shipping.
-- No Firebase configuration or credentials are committed in this repository.
+- Admin rights are enforced by Firestore rules and role data; verify both before release.
+- No Firebase configuration is committed in this repository.
+
+## Build and deployment
+
+`.github/workflows/build.yml` produces the debug APK artifact.
+
+## Roadmap
+
+No roadmap is declared in the current source.
+
+## Contributing
+
+Issues and PRs welcome; keep moderation actions auditable.
 
 ## Developer
 
